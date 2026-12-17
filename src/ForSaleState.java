@@ -6,6 +6,10 @@ public class ForSaleState implements ProductState{
 
     @Override
     public void raisePrice(Product product, double price) {
+        if (price <= 0) {
+            System.out.println("Сумма повышения должна быть больше нуля");
+            return;
+        }
         product.setPrice(product.getPrice() + price);
         product.setBidded(true);
         System.out.println("Цена увеличена на " + price );
