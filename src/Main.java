@@ -10,10 +10,14 @@ public class Main {
         while (true) {
             showProducts(products);
 
-            System.out.println("Веберите лот по идентификатору");
+            System.out.println("(0 для выхода)");
             int choice = sc.nextInt();
-            if(choice < 0 || choice> products.length){
-                System.out.println("Entered false value");
+            if (choice == 0) {
+                return;
+            }
+            if (choice < 0 || choice > products.length) {
+                System.out.println("Лота с таким номером нет");
+                continue;
             }
 
             Product choised =  products[choice-1];
@@ -35,6 +39,6 @@ public class Main {
         }
 
         System.out.println("============================================");
-        System.out.print("Веберите лот по идентификатору: ");
+        System.out.print("Выберите лот по идентификатору: ");
     }
 }

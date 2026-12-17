@@ -45,12 +45,34 @@ public class GoodsService {
             String name = extractValue(block, "name");
             double price = Double.parseDouble(extractValue(block, "price"));
 
-            result[productIndex] = new Product(id, name, price);
+            Product product = new Product(id, name, price);
+            restoreSavedData(product, block);
+            result[productIndex] = product;
             productIndex++;
             start = close + 1;
         }
 
         return result;
+    }
+
+    // без этого после перезапуска проданный лот снова оказывался на складе
+    private void restoreSavedData(Product product, String block) {
+        String code = extractValue(block, "honorary_code");
+        if (!code.isEmpty()) {
+            product.setHonoraryCode(code);
+        }
+        product.setBidded(Boolean.parseBoolean(extractValue(block, "bidded")));
+
+        switch (extractValue(block, "state")) {
+            case "sold":
+                product.setState(new Sold_State());
+                break;
+            case "For Sale state":
+                product.setState(new ForSaleState());
+                break;
+            default:
+                product.setState(new InStockState());
+        }
     }
 
     private String extractValue(String block, String key) {
@@ -94,6 +116,7 @@ public class GoodsService {
             sb.append("    \"name\": \"").append(p.getName()).append("\",\n");
             sb.append("    \"price\": ").append(p.getPrice()).append(",\n");
             sb.append("    \"honorary_code\": \"").append(p.getHonoraryCode()).append("\",\n");
+            sb.append("    \"bidded\": ").append(p.isBidded()).append(",\n");
             sb.append("    \"state\": \"").append(p.getStatusName()).append("\"\n");
             sb.append("  }");
 
